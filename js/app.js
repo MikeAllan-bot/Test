@@ -22,33 +22,33 @@ function renderSidebar(activePage) {
                 <div class="sidebar-section">
                     <div class="sidebar-section-title">Main</div>
                     <div class="sidebar-link ${activePage === 'dashboard' ? 'active' : ''}" onclick="Router.navigate('dashboard')">
-                        <span class="icon">📊</span> Dashboard
+                        <span class="icon">${Helpers.icons.dashboard()}</span> Dashboard
                     </div>
                     <div class="sidebar-link ${activePage === 'properties' ? 'active' : ''}" onclick="Router.navigate('properties')">
-                        <span class="icon">🏠</span> Properties
+                        <span class="icon">${Helpers.icons.home()}</span> Properties
                     </div>
                     <div class="sidebar-link ${activePage === 'tenants' ? 'active' : ''}" onclick="Router.navigate('tenants')">
-                        <span class="icon">👥</span> Tenants
+                        <span class="icon">${Helpers.icons.users()}</span> Tenants
                     </div>
                 </div>
                 <div class="sidebar-section">
                     <div class="sidebar-section-title">Operations</div>
                     <div class="sidebar-link ${activePage === 'payments' ? 'active' : ''}" onclick="Router.navigate('payments')">
-                        <span class="icon">💰</span> Payments
+                        <span class="icon">${Helpers.icons.payments()}</span> Payments
                     </div>
                     <div class="sidebar-link ${activePage === 'maintenance' ? 'active' : ''}" onclick="Router.navigate('maintenance')">
-                        <span class="icon">🔧</span> Maintenance
+                        <span class="icon">${Helpers.icons.maintenance()}</span> Maintenance
                         ${openRequests > 0 ? `<span class="badge">${openRequests}</span>` : ''}
                     </div>
                     <div class="sidebar-link ${activePage === 'messages' ? 'active' : ''}" onclick="Router.navigate('messages')">
-                        <span class="icon">💬</span> Messages
+                        <span class="icon">${Helpers.icons.messages()}</span> Messages
                         ${unreadMessages > 0 ? `<span class="badge">${unreadMessages}</span>` : ''}
                     </div>
                 </div>
                 <div class="sidebar-section">
                     <div class="sidebar-section-title">Account</div>
                     <div class="sidebar-link ${activePage === 'settings' ? 'active' : ''}" onclick="Router.navigate('settings')">
-                        <span class="icon">⚙️</span> Settings
+                        <span class="icon">${Helpers.icons.settings()}</span> Settings
                     </div>
                 </div>
             </nav>
@@ -58,7 +58,7 @@ function renderSidebar(activePage) {
                     <div class="name">${Helpers.escapeHtml(user.name)}</div>
                     <div class="role">${user.role}</div>
                 </div>
-                <button class="sidebar-logout" onclick="handleLogout()" title="Sign out">⏻</button>
+                <button class="sidebar-logout" onclick="handleLogout()" title="Sign out">${Helpers.icons.logout()}</button>
             </div>
         </aside>
     `;
@@ -72,7 +72,7 @@ function renderTopBar(title, subtitle) {
     return `
         <div class="top-bar">
             <div class="top-bar-left">
-                <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+                <button class="menu-toggle" onclick="toggleSidebar()">${Helpers.icons.menu()}</button>
                 <div>
                     <div class="page-title">${title}</div>
                     ${subtitle ? `<div class="page-subtitle">${subtitle}</div>` : ''}
@@ -80,11 +80,11 @@ function renderTopBar(title, subtitle) {
             </div>
             <div class="top-bar-right">
                 <div class="search-box">
-                    <span class="search-icon">🔍</span>
+                    <span class="search-icon">${Helpers.icons.search()}</span>
                     <input type="text" placeholder="Search...">
                 </div>
                 <button class="notification-btn">
-                    🔔
+                    ${Helpers.icons.bell()}
                     <span class="dot"></span>
                 </button>
             </div>

@@ -11,21 +11,21 @@
 }
 
 :root {
-    --primary: #2563EB;
-    --primary-dark: #1D4ED8;
-    --primary-light: #3B82F6;
-    --primary-bg: #EFF6FF;
-    --secondary: #0F172A;
-    --accent: #10B981;
-    --accent-light: #D1FAE5;
+    --primary: #0066FF;
+    --primary-dark: #0052CC;
+    --primary-light: #3385FF;
+    --primary-bg: #E6F0FF;
+    --secondary: #2A3B4C;
+    --accent: #00C853;
+    --accent-light: #E0F7E8;
     --warning: #F59E0B;
     --warning-light: #FEF3C7;
     --danger: #EF4444;
     --danger-light: #FEE2E2;
-    --gray-50: #F8FAFC;
-    --gray-100: #F1F5F9;
-    --gray-200: #E2E8F0;
-    --gray-300: #CBD5E1;
+    --gray-50: #F5F7FA;
+    --gray-100: #EAECF0;
+    --gray-200: #D5D9E1;
+    --gray-300: #C0C6D1;
     --gray-400: #94A3B8;
     --gray-500: #64748B;
     --gray-600: #475569;
@@ -33,11 +33,11 @@
     --gray-800: #1E293B;
     --gray-900: #0F172A;
     --white: #FFFFFF;
-    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
-    --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
-    --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
-    --shadow-lg: 0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05);
-    --shadow-xl: 0 20px 25px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.04);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow: 0 2px 4px rgba(0,0,0,0.06);
+    --shadow-md: 0 6px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 24px rgba(0,0,0,0.1);
+    --shadow-xl: 0 20px 40px rgba(0,0,0,0.12);
     --radius-sm: 6px;
     --radius: 8px;
     --radius-md: 12px;
@@ -45,6 +45,7 @@
     --radius-xl: 24px;
     --transition: all 0.2s ease;
     --sidebar-width: 260px;
+    --mono-font: 'JetBrains Mono', monospace;
 }
 
 html {
@@ -424,6 +425,7 @@ input, textarea, select {
     flex-direction: column;
     z-index: 100;
     transition: transform 0.3s ease;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.1);
 }
 
 .sidebar-header {
@@ -692,13 +694,13 @@ input, textarea, select {
     background: var(--white);
     border-radius: var(--radius-md);
     padding: 24px;
-    box-shadow: var(--shadow-sm);
-    border: 1px solid var(--gray-100);
+    box-shadow: var(--shadow-md);
+    border: none;
     transition: var(--transition);
 }
 
 .stat-card:hover {
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-lg);
     transform: translateY(-2px);
 }
 
@@ -762,6 +764,8 @@ input, textarea, select {
     color: var(--gray-900);
     line-height: 1;
     margin-bottom: 4px;
+    font-family: var(--mono-font);
+    letter-spacing: -0.5px;
 }
 
 .stat-card .label {
@@ -774,14 +778,14 @@ input, textarea, select {
 .card {
     background: var(--white);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
-    border: 1px solid var(--gray-100);
+    box-shadow: var(--shadow-md);
+    border: none;
     overflow: hidden;
 }
 
 .card-header {
     padding: 20px 24px;
-    border-bottom: 1px solid var(--gray-100);
+    border-bottom: none;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -844,7 +848,7 @@ input, textarea, select {
 .data-table td {
     padding: 14px 16px;
     font-size: 14px;
-    border-bottom: 1px solid var(--gray-100);
+    border-bottom: none;
     color: var(--gray-700);
 }
 
@@ -860,22 +864,22 @@ input, textarea, select {
 .status {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
+    gap: 8px;
+    padding: 0;
+    border-radius: 0;
+    font-size: 13px;
+    font-weight: 500;
 }
 
 .status-dot {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
+    flex-shrink: 0;
 }
 
 .status.paid, .status.active, .status.resolved, .status.completed {
-    background: var(--accent-light);
-    color: #065F46;
+    color: var(--accent);
 }
 
 .status.paid .status-dot, .status.active .status-dot, .status.resolved .status-dot, .status.completed .status-dot {
@@ -883,8 +887,7 @@ input, textarea, select {
 }
 
 .status.pending, .status.in-progress {
-    background: var(--warning-light);
-    color: #92400E;
+    color: var(--warning);
 }
 
 .status.pending .status-dot, .status.in-progress .status-dot {
@@ -892,8 +895,7 @@ input, textarea, select {
 }
 
 .status.overdue, .status.urgent, .status.inactive {
-    background: var(--danger-light);
-    color: #991B1B;
+    color: var(--danger);
 }
 
 .status.overdue .status-dot, .status.urgent .status-dot, .status.inactive .status-dot {
@@ -901,8 +903,7 @@ input, textarea, select {
 }
 
 .status.open {
-    background: var(--primary-bg);
-    color: #1E40AF;
+    color: var(--primary);
 }
 
 .status.open .status-dot {
@@ -919,14 +920,14 @@ input, textarea, select {
 .property-card {
     background: var(--white);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
-    border: 1px solid var(--gray-100);
+    box-shadow: var(--shadow-md);
+    border: none;
     overflow: hidden;
     transition: var(--transition);
 }
 
 .property-card:hover {
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-lg);
     transform: translateY(-2px);
 }
 
@@ -1016,7 +1017,7 @@ input, textarea, select {
     display: flex;
     gap: 14px;
     padding: 14px 0;
-    border-bottom: 1px solid var(--gray-100);
+    border-bottom: none;
 }
 
 .activity-item:last-child {
