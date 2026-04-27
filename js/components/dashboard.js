@@ -19,7 +19,7 @@ function renderDashboard() {
                     <div class="stats-grid">
                         <div class="stat-card">
                             <div class="stat-card-header">
-                                <div class="stat-card-icon blue">🏠</div>
+                                <div class="stat-card-icon blue">${Helpers.icons.home()}</div>
                                 <span class="stat-card-trend up">Active</span>
                             </div>
                             <div class="value">${stats.totalProperties}</div>
@@ -27,7 +27,7 @@ function renderDashboard() {
                         </div>
                         <div class="stat-card">
                             <div class="stat-card-header">
-                                <div class="stat-card-icon green">👥</div>
+                                <div class="stat-card-icon green">${Helpers.icons.users()}</div>
                                 <span class="stat-card-trend up">${stats.occupancyRate}% occupied</span>
                             </div>
                             <div class="value">${stats.totalTenants}</div>
@@ -35,7 +35,7 @@ function renderDashboard() {
                         </div>
                         <div class="stat-card">
                             <div class="stat-card-header">
-                                <div class="stat-card-icon yellow">💰</div>
+                                <div class="stat-card-icon yellow">${Helpers.icons.payments()}</div>
                                 <span class="stat-card-trend up">This month</span>
                             </div>
                             <div class="value">${Helpers.formatCurrency(stats.totalRevenue)}</div>
@@ -43,7 +43,7 @@ function renderDashboard() {
                         </div>
                         <div class="stat-card">
                             <div class="stat-card-header">
-                                <div class="stat-card-icon red">🔧</div>
+                                <div class="stat-card-icon red">${Helpers.icons.maintenance()}</div>
                                 <span class="stat-card-trend ${stats.openRequests > 0 ? 'down' : 'up'}">${stats.openRequests > 0 ? 'Needs attention' : 'All clear'}</span>
                             </div>
                             <div class="value">${stats.openRequests}</div>
@@ -95,7 +95,7 @@ function renderDashboard() {
                                     <div class="activity-list">
                                         ${maintenance.map(m => `
                                             <div class="activity-item">
-                                                <div class="activity-icon maintenance">🔧</div>
+                                                <div class="activity-icon maintenance">${Helpers.icons.maintenance()}</div>
                                                 <div class="activity-content">
                                                     <div class="text"><strong>${Helpers.escapeHtml(m.title)}</strong></div>
                                                     <div class="text">${Helpers.escapeHtml(m.tenantName)} — ${Helpers.escapeHtml(m.propertyName)} ${m.unitNumber}</div>
